@@ -1,4 +1,4 @@
-import { UserRegistrationForm } from './features/components/UserRegistrationForm'
+import UserRegistrationForm from './features/components/UserRegistrationForm'
 import './App.css'
 
 function App() {

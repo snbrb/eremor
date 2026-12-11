@@ -1,3 +1,8 @@
+import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { z } from "zod"
+
+
 import {
   Card,
   Input,
@@ -5,8 +10,22 @@ import {
   Button,
   Typography,
 } from "@material-tailwind/react";
+import {RegistrationData, registrationSchema} from "../validations/registrationSchema.ts";
 
-export function UserRegistrationForm() {
+ function UserRegistrationForm() {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({
+    resolver: zodResolver(registrationSchema),
+  })
+
+  const printData = (obj: RegistrationData) => {
+    console.log(obj)
+  }
+
+
   return (
      <Card className="border-0 bg-transparent shadow-none">
       <Typography type="h4">
@@ -15,39 +34,53 @@ export function UserRegistrationForm() {
       <Typography className="mt-1 font-normal text-gray-700">
         Nice to meet you! Enter your details to register.
       </Typography>
-      <form className="mt-8 mb-2 w-80 max-w-screen-lg sm:w-96">
+      <form  onSubmit={handleSubmit(printData)}
+          className="mt-8 mb-2 w-80 max-w-screen-lg sm:w-96">
         <div className="mb-1 flex flex-col gap-6">
-          <Typography type="h6" className="-mb-3">
+          <Typography    as="label" type="h6" htmlFor="fullName" className="-mb-3">
             Your Full Name
           </Typography>
           <Input
+              id="fullName"
+              {...register("fullName")}
             size="lg"
             placeholder=""
           />
-          <Typography type="h6" className="-mb-3">
+          <p>{errors.fullName?.message}</p>
+
+          <Typography    as="label" type="h6" htmlFor="email" className="-mb-3">
             Your Email
           </Typography>
           <Input
+              id="email"
+              {...register("email")}
             size="lg"
             placeholder="name@mail.com"
           />
-          <Typography type="h6" className="-mb-3">
+          <p>{errors.email?.message}</p>
+          <Typography   as="label"  type="h6" className="-mb-3"  htmlFor="password" >
             Password
           </Typography>
           <Input
+              id="password"
+              {...register("password")}
             type="password"
             size="lg"
             placeholder="********"
           />
+          <p>{errors.password?.message}</p>
+
         </div>
         <div className="mt-4 flex items-center gap-2">
-          <Checkbox id="terms">
+          <Checkbox
+              {...register("terms")}
+              id="terms">
             <Checkbox.Indicator />
           </Checkbox>
           <Typography
             as="label"
-            htmlFor="terms"
             type="small"
+            htmlFor="terms"
             className="flex items-center font-normal text-gray-700"
           >
             I agree the
@@ -58,9 +91,13 @@ export function UserRegistrationForm() {
               &nbsp;Terms and Conditions
             </a>
           </Typography>
+
         </div>
-        <Button className="mt-6" isFullWidth>
-          sign up
+        <p>
+          {errors.terms?.message}
+        </p>
+        <Button type={'submit'} className="mt-6" isFullWidth>
+          Submit
         </Button>
         <Typography className="mt-4 text-center font-normal text-gray-700">
           Already have an account?{" "}
@@ -72,3 +109,5 @@ export function UserRegistrationForm() {
     </Card>
   );
 }
+
+export default UserRegistrationForm
