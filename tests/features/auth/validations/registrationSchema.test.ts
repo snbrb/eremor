@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import {registrationSchema} from "../../../src/features/validations/registrationSchema";
+import {registrationSchema} from "../../../../src/features/auth/validations/registrationSchema";
 import { z } from "zod";
 
 const validData = {

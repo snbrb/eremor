@@ -1,5 +1,4 @@
 import  { test, expect } from '@playwright/test'
-import {beforeAll} from "vitest";
 
 
 
@@ -7,7 +6,7 @@ import {beforeAll} from "vitest";
 test.describe('Registration', async () =>  {
 
     test.beforeEach( async ({page}) => {
-        await page.goto("/");
+        await page.goto("/register");
     });
 
 
@@ -20,7 +19,7 @@ test.describe('Registration', async () =>  {
         ).toBeVisible();
 
          expect(
-            page.getByRole("button", { name: /submit/i })
+            page.getByRole("button", { name: /signup/i })
         ).toBeVisible();
 
     });
@@ -67,7 +66,7 @@ test.describe('Registration', async () =>  {
 
     test("should reject empty form", async ({ page }) => {
         await page.getByRole("button", {
-            name: /submit/i
+            name: /signup/i
         }).click();
 
         await expect(
@@ -99,7 +98,7 @@ test.describe('Registration', async () =>  {
 
         await label.click();
 
-        const submitButton =  page.getByRole("button", { name: /submit/i })
+        const submitButton =  page.getByRole("button", { name: /signup/i })
         await submitButton.click();
         await expect(
             page.getByText("Invalid email")

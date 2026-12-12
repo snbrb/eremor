@@ -1,6 +1,6 @@
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { z } from "zod"
+import { Link, useNavigate } from "react-router";
 
 
 import {
@@ -10,7 +10,7 @@ import {
   Button,
   Typography,
 } from "@material-tailwind/react";
-import {RegistrationData, registrationSchema} from "../validations/registrationSchema.ts";
+import {RegistrationData, registrationSchema} from "../validations/registrationSchema";
 
  function UserRegistrationForm() {
   const {
@@ -20,9 +20,11 @@ import {RegistrationData, registrationSchema} from "../validations/registrationS
   } = useForm({
     resolver: zodResolver(registrationSchema),
   })
+  const navigate = useNavigate();
 
-  const printData = (obj: RegistrationData) => {
-    console.log(obj)
+  const onSubmit = (data: RegistrationData) => {
+    // TODO: call the registration API once the backend exists
+    navigate("/login", { state: { registered: true, email: data.email } });
   }
 
 
@@ -34,7 +36,7 @@ import {RegistrationData, registrationSchema} from "../validations/registrationS
       <Typography className="mt-1 font-normal text-gray-700">
         Nice to meet you! Enter your details to register.
       </Typography>
-      <form  onSubmit={handleSubmit(printData)}
+      <form  onSubmit={handleSubmit(onSubmit)}
           className="mt-8 mb-2 w-80 max-w-screen-lg sm:w-96">
         <div className="mb-1 flex flex-col gap-6">
           <Typography    as="label" type="h6" htmlFor="fullName" className="-mb-3">
@@ -97,13 +99,14 @@ import {RegistrationData, registrationSchema} from "../validations/registrationS
           {errors.terms?.message}
         </p>
         <Button type={'submit'} className="mt-6" isFullWidth>
-          Submit
+          Signup
         </Button>
         <Typography className="mt-4 text-center font-normal text-gray-700">
           Already have an account?{" "}
-          <a href="#" className="font-medium text-gray-900">
+
+          <Link to={'/login'} className="font-medium text-gray-900">
             Sign In
-          </a>
+          </Link>
         </Typography>
       </form>
     </Card>

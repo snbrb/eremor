@@ -1,21 +1,19 @@
-import UserRegistrationForm from './features/components/UserRegistrationForm'
+import { NavLink, Outlet } from "react-router";
+import { navLinkClass } from "./navLinkClass";
 import './App.css'
-import {Typography} from "@material-tailwind/react";
 
 function App() {
   return (
-    <div className={'flex flex-col gap-2 col-auto w-100 '}>
-      <section className="flex flex-col items-center justify-center gap-2">
-          <img
-              src="/erebor.png"
-              alt="erebor-image"
-              className="h-36 w-50 object-cover object-center"
-          />
-          <Typography type="h1">Erebor — User Registration</Typography>
-        <div className={"flex w-400 pt-40"}>
-      <UserRegistrationForm />
-        </div>
-      </section>
+    <div className="flex flex-col gap-4 p-4">
+      <nav className="flex gap-4">
+        <NavLink to="/" end className={navLinkClass}>Home</NavLink>
+        <NavLink to="/login" className={navLinkClass}>Login</NavLink>
+        <NavLink to="/register" className={navLinkClass}>Register</NavLink>
+        <NavLink to="/dashboard" className={navLinkClass}>Dashboard</NavLink>
+      </nav>
+      <main>
+        <Outlet />
+      </main>
     </div>
   )
 }
