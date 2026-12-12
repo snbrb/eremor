@@ -1,19 +1,17 @@
 
 import type { LoaderFunctionArgs } from "react-router";
-import type {User} from "../types/userType.ts";
+import { getUsers } from "../services/userService.ts";
 
 async function usersLoader ({request, params, context}: LoaderFunctionArgs) {
     console.log("usersLoader", request, params, context);
+
+    // fires when the router cancels this load, e.g. you navigate elsewhere before it finishes
+    request.signal.addEventListener("abort", () => {
+        console.log("usersLoader aborted", request.url);
+    }, { once: true });
+
     await new Promise(resolve => setTimeout(resolve, 2000));
 
-    //users info
-    const users : User[] = [
-        { id: 1, name: "Sarah" },
-        { id: 2, name: "Jon" },
-        { id: 3, name: "Gandalf" },
-        { id: 4, name: "Thorin" },
-    ];
-
-    return users;
+    return getUsers();
 }
 export default  usersLoader

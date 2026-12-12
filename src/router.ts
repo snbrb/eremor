@@ -9,6 +9,7 @@ import UsersPage from "./features/dashboard/pages/UsersPage";
 import UserDetailPage from "./features/dashboard/pages/UserDetailPage";
 import SettingsPage from "./features/dashboard/pages/SettingsPage";
 import usersLoader from "./features/dashboard/loaders/usersLoader.ts";
+import usersAction from "./features/dashboard/actions/usersAction.ts";
 import usersShouldRevalidate from "./features/dashboard/loaders/usersShouldRevalidate.ts";
 
 const routes: RouteObject[] = [
@@ -24,7 +25,7 @@ const routes: RouteObject[] = [
         Component: DashboardPage,
         children: [
           { path: "profile", Component: ProfilePage },
-          { path: "users", Component: UsersPage, loader: usersLoader, shouldRevalidate: usersShouldRevalidate },
+          { path: "users", Component: UsersPage, loader: usersLoader, action: usersAction, shouldRevalidate: usersShouldRevalidate },
           { path: "users/:userId", Component: UserDetailPage },
           { path: "settings", Component: SettingsPage },
         ],
