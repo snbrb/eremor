@@ -1,13 +1,16 @@
 import { NavLink, Outlet, useNavigation, useNavigate} from "react-router";
 import { Typography } from "@material-tailwind/react";
 import { navLinkClass } from "../../../shared/utilities/navLinkClass.ts";
-import {logout} from "../../auth/services/authService.ts";
+import {selectEmail} from "../../auth/state/authSelector.ts";
+import {useAppDispatch, useAppSelector} from "../../../app/hooks.ts";
+import {logout} from "../../auth/state/authSlice.ts";
 
 export default function DashboardPage() {
     // state and variables
     const navigation  = useNavigation();
     const navigate = useNavigate();
-
+    const email = useAppSelector(state => selectEmail(state.auth));
+    const dispatch = useAppDispatch();
 
     //check if any page is in loading state
     let page;
@@ -21,7 +24,7 @@ export default function DashboardPage() {
 
     // execute logout
     const handleLogout = () => {
-        logout();
+        dispatch(logout())
         navigate("/signin", { replace: true });
     };
 
@@ -44,6 +47,7 @@ export default function DashboardPage() {
           </button>
       </nav>
 
+        <h3>{email}</h3>
         { page }
     </section>
   );

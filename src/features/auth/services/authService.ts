@@ -4,11 +4,11 @@ export function isAuthenticated(): boolean {
 }
 
 // Placeholder for login
-export function login(): void {
+export function loginApi(): void {
     sessionStorage.setItem("authenticated", "true");
 }
 
 // placeholder logout
-export function logout(): void {
+export function logoutApi(): void {
     sessionStorage.removeItem("authenticated");
 }

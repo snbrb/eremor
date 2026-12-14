@@ -37,7 +37,7 @@ function renderAt(path: string) {
 }
 
 
-// all test 
+// all test
 describe("Authentication Guard", () => {
 
     beforeEach(() => {

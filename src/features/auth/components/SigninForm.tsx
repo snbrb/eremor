@@ -1,7 +1,8 @@
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Link, useNavigate } from "react-router";
-import {login} from "../services/authService.ts";
+//import {login} from "../services/authService.ts";
+import {login} from '../state/authSlice';
 
 import {
   Card,
@@ -10,6 +11,7 @@ import {
   Typography,
 } from "@material-tailwind/react";
 import {SigninData, signinSchema} from "../validations/signinSchema";
+import {useAppDispatch} from "../../../app/hooks.ts";
 
  function SigninForm() {
   const {
@@ -20,9 +22,11 @@ import {SigninData, signinSchema} from "../validations/signinSchema";
     resolver: zodResolver(signinSchema),
   })
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
 
   const onSubmit = (data: SigninData) => {
-    login();
+    dispatch( login(data.email) )
+      console.log(data)
     navigate("/dashboard", { state: { registered: true, email: data.email } });
   }
 
