@@ -49,6 +49,7 @@ export default function UsersPage() {
     <section className="flex flex-col gap-3">
       <Typography type="h3">Users</Typography>
       <Form method="post" className="flex gap-2">
+        <input type="hidden" name="intent" value="create" />
         <input
           name="name"
           aria-label="User name"

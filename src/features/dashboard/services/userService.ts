@@ -21,3 +21,13 @@ export function createUser(name: string): User {
 
     return user;
 }
+
+export function deleteUser(id: number): boolean {
+    const index = users.findIndex(user => user.id === id);
+
+    if (index === -1) return false;
+
+    users.splice(index, 1);
+
+    return true;
+}
