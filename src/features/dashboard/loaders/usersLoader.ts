@@ -11,7 +11,6 @@ async function usersLoader ({request, params, context}: LoaderFunctionArgs) {
     }, { once: true });
 
     await new Promise(resolve => setTimeout(resolve, 2000));
-
     return getUsers();
 }
 export default  usersLoader

@@ -11,6 +11,7 @@ import SettingsPage from "./features/dashboard/pages/SettingsPage";
 import usersLoader from "./features/dashboard/loaders/usersLoader.ts";
 import usersAction from "./features/dashboard/actions/usersAction.ts";
 import usersShouldRevalidate from "./features/dashboard/loaders/usersShouldRevalidate.ts";
+import RouteErrorBoundary from "./shared/components/RouteErrorBoundy.tsx";
 
 const routes: RouteObject[] = [
   {
@@ -25,7 +26,15 @@ const routes: RouteObject[] = [
         Component: DashboardPage,
         children: [
           { path: "profile", Component: ProfilePage },
-          { path: "users", Component: UsersPage, loader: usersLoader, action: usersAction, shouldRevalidate: usersShouldRevalidate },
+          {
+            path: "users",
+            Component: UsersPage,
+            loader: usersLoader,
+            action: usersAction,
+            shouldRevalidate: usersShouldRevalidate,
+            ErrorBoundary: RouteErrorBoundary,
+
+          },
           { path: "users/:userId", Component: UserDetailPage },
           { path: "settings", Component: SettingsPage },
         ],
