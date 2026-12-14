@@ -25,14 +25,33 @@ const routes: RouteObject[] = [
         path: "dashboard",
         Component: DashboardPage,
         children: [
-          { path: "profile", Component: ProfilePage },
+          { path: "profile",
+            //Component: ProfilePage,
+
+            lazy: async () => {
+              const profile = await import('./features/dashboard/pages/ProfilePage')
+              return {
+                Component: profile.default,
+              }
+            }
+          },
           {
             path: "users",
-            Component: UsersPage,
+           // Component: UsersPage, converted to lazy loading
             loader: usersLoader,
             action: usersAction,
             shouldRevalidate: usersShouldRevalidate,
             ErrorBoundary: RouteErrorBoundary,
+
+            lazy: async () => {
+              const module = await import(
+                  "./features/dashboard/pages/UsersPage"
+                  );
+
+              return {
+                Component: module.default,
+              };
+            },
 
           },
           { path: "users/:userId", Component: UserDetailPage },
