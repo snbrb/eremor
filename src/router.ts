@@ -1,29 +1,31 @@
 import { createBrowserRouter, type RouteObject } from "react-router";
 import App from "./App";
 import HomePage from "./features/home/pages/HomePage";
-import LoginPage from "./features/auth/pages/LoginPage";
-import RegistrationPage from "./features/auth/pages/RegistrationPage";
+import SigninPage from "./features/auth/pages/SigninPage.tsx";
+import SignupPage from "./features/auth/pages/SignupPage.tsx";
 import DashboardPage from "./features/dashboard/pages/DashboardPage";
-import ProfilePage from "./features/dashboard/pages/ProfilePage";
-import UsersPage from "./features/dashboard/pages/UsersPage";
 import UserDetailPage from "./features/dashboard/pages/UserDetailPage";
 import SettingsPage from "./features/dashboard/pages/SettingsPage";
 import usersLoader from "./features/dashboard/loaders/usersLoader.ts";
 import usersAction from "./features/dashboard/actions/usersAction.ts";
 import usersShouldRevalidate from "./features/dashboard/loaders/usersShouldRevalidate.ts";
-import RouteErrorBoundary from "./shared/components/RouteErrorBoundy.tsx";
+import RootErrorBoundary from "./shared/components/RootErrorBoundy.tsx";
+import authGuard from "./features/auth/guards/authGuard.ts";
 
 const routes: RouteObject[] = [
   {
     path: "/",
     Component: App,
+    ErrorBoundary: RootErrorBoundary,
+
     children: [
       { index: true, Component: HomePage },
-      { path: "login", Component: LoginPage },
-      { path: "register", Component: RegistrationPage },
+      { path: "signin", Component: SigninPage },
+      { path: "signup", Component: SignupPage },
       {
         path: "dashboard",
         Component: DashboardPage,
+        loader: authGuard,
         children: [
           { path: "profile",
             //Component: ProfilePage,
@@ -41,7 +43,7 @@ const routes: RouteObject[] = [
             loader: usersLoader,
             action: usersAction,
             shouldRevalidate: usersShouldRevalidate,
-            ErrorBoundary: RouteErrorBoundary,
+            ErrorBoundary: RootErrorBoundary,
 
             lazy: async () => {
               const module = await import(

@@ -4,7 +4,7 @@ import {
     Link,
 } from "react-router";
 
-function RouteErrorBoundary() {
+function RootErrorBoundary() {
 
     // error catching
     const error = useRouteError();
@@ -27,4 +27,4 @@ function RouteErrorBoundary() {
     );
 }
 
-export default RouteErrorBoundary;
+export default RootErrorBoundary;

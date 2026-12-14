@@ -1,6 +1,6 @@
 import {describe, it, expect, vi, beforeAll, afterEach} from "vitest";
 import { render, screen } from "@testing-library/react";
-import UserRegistrationForm from "../../../../src/features/auth/components/UserRegistrationForm";
+import SignupForm from "../../../../src/features/auth/components/SignupForm";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router";
 // Fix for @material-tailwind/react ripple crash in JSDOM
@@ -26,14 +26,14 @@ function renderForm() {
     return render(
         <MemoryRouter initialEntries={["/register"]}>
             <Routes>
-                <Route path="/register" element={<UserRegistrationForm />} />
+                <Route path="/register" element={<SignupForm />} />
                 <Route path="/login" element={<LoginProbe />} />
             </Routes>
         </MemoryRouter>
     );
 }
 
-describe("UserRegistrationForm", () => {
+describe("SignupForm", () => {
     it("should render the registration form", () => {
 
         renderForm();

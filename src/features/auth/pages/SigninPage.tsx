@@ -1,11 +1,12 @@
 import { useLocation } from "react-router";
 import { Typography } from "@material-tailwind/react";
+import SigninForm from "../components/SigninForm.tsx";
 
-type LoginLocationState = { registered?: boolean; email?: string } | null;
+type SigninLocationState = { registered?: boolean; email?: string } | null;
 
-export default function LoginPage() {
+export default function SigninPage() {
   const location = useLocation();
-  const state = location.state as LoginLocationState;
+  const state = location.state as SigninLocationState;
 
   return (
     <section className="flex flex-col items-center gap-2">
@@ -15,6 +16,7 @@ export default function LoginPage() {
           Registration successful{state.email ? ` for ${state.email}` : ""}. Please log in.
         </p>
       )}
+      <SigninForm />
     </section>
   );
 }

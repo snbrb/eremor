@@ -12,7 +12,7 @@ import {
 } from "@material-tailwind/react";
 import {RegistrationData, registrationSchema} from "../validations/registrationSchema";
 
- function UserRegistrationForm() {
+ function SignupForm() {
   const {
     register,
     handleSubmit,
@@ -113,4 +113,4 @@ import {RegistrationData, registrationSchema} from "../validations/registrationS
   );
 }
 
-export default UserRegistrationForm
+export default SignupForm
