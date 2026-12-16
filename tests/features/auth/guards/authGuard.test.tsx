@@ -5,8 +5,13 @@ import {
     RouterProvider,
 } from "react-router";
 
-import authGuard from "../../../../src/features/auth/guards/authGuard";
-import { login } from "../../../../src/features/auth/services/authService";
+import {store} from "../../../../src/app/store";
+import {createAuthGuard} from "../../../../src/features/auth/guards/authGuard";
+import {useAppDispatch} from "../../../../src/app/hooks";
+import {login, logout} from "../../../../src/features/auth/state/authSlice";
+import {UseDispatch} from "react-redux";
+
+const authGuard = createAuthGuard(store);
 
 function renderAt(path: string) {
     const router = createMemoryRouter(
@@ -40,6 +45,7 @@ function renderAt(path: string) {
 // all test
 describe("Authentication Guard", () => {
 
+
     beforeEach(() => {
         sessionStorage.clear();
     });
@@ -53,7 +59,9 @@ describe("Authentication Guard", () => {
     });
 
     it("should let authenticated users access the dashboard", async () => {
-        login();
+
+       store. dispatch(login('email@ll.com'))
+
 
         const router = renderAt("/dashboard");
 
@@ -62,6 +70,8 @@ describe("Authentication Guard", () => {
     });
 
     it("should preserve the original destination in the redirect URL", async () => {
+        store. dispatch(logout())
+
         const router = renderAt("/dashboard/users?q=gan");
 
         expect(await screen.findByText("Signin Page")).toBeInTheDocument();
