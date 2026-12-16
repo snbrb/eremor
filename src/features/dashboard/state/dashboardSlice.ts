@@ -1,11 +1,14 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { DashboardState } from "../types/dashboardState";
 import type { User } from "../types/userType";
+import { fetchUsers } from "./dashboardThunks";
 
 const initialState: DashboardState = {
     users: [],
     selectedUserId: null,
     sidebarOpen: true,
+    loading: false,
+    error: null,
 };
 
 // Immer (built into createSlice) turns these "mutations" into immutable updates.
@@ -38,6 +41,24 @@ export const dashboardSlice = createSlice({
         toggleSidebar: (state) => {
             state.sidebarOpen = !state.sidebarOpen;
         },
+    },
+
+    // reducers for actions defined outside this slice (here: the fetchUsers thunk)
+    extraReducers: (builder) => {
+        builder
+            .addCase(fetchUsers.pending, (state) => {
+                state.loading = true;
+                state.error = null;     // clear the previous failure on retry
+            })
+            .addCase(fetchUsers.fulfilled, (state, action) => {
+                state.loading = false;
+                state.users = action.payload;
+            })
+            .addCase(fetchUsers.rejected, (state, action) => {
+                state.loading = false;
+                // payload comes from rejectWithValue; error.message covers unexpected throws
+                state.error = action.payload ?? action.error.message ?? "Failed to fetch users";
+            });
     },
 });
 

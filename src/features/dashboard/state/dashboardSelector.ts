@@ -4,6 +4,8 @@ import {createSelector} from "@reduxjs/toolkit";
 export const selectUsers = (state: DashboardState) => state.users;
 export const selectSelectedUserId = (state: DashboardState) => state.selectedUserId;
 export const selectSidebarOpen = (state: DashboardState) => state.sidebarOpen;
+export const selectLoading = (state: DashboardState) => state.loading;
+export const selectError = (state: DashboardState) => state.error;
 
 
 export const selectSelectedUser = createSelector(

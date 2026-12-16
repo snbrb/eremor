@@ -4,4 +4,6 @@ export interface DashboardState {
     users: User[];
     selectedUserId: number | null;
     sidebarOpen: boolean;
+    loading: boolean;
+    error: string | null;
 }

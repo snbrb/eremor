@@ -5,6 +5,8 @@ import { navLinkClass } from "../../../shared/utilities/navLinkClass.ts";
 import {selectEmail} from "../../auth/state/authSelector.ts";
 import {useAppDispatch, useAppSelector} from "../../../app/hooks.ts";
 import {logout} from "../../auth/state/authSlice.ts";
+import {fetchUsers} from "../state/dashboardThunks.ts";
+import {selectError, selectLoading, selectUsers} from "../state/dashboardSelector.ts";
 
 export default function DashboardPage() {
     // state and variables
@@ -12,6 +14,10 @@ export default function DashboardPage() {
     const navigate = useNavigate();
     const email = useAppSelector(state => selectEmail(state));
     const dispatch = useAppDispatch();
+    // TEMPORARY: state for the fetchUsers experiment
+    const loading = useAppSelector(state => selectLoading(state.dashboard));
+    const error = useAppSelector(state => selectError(state.dashboard));
+    const users = useAppSelector(state => selectUsers(state.dashboard));
 
     //check if any page is in loading state
     let page;
@@ -49,6 +55,31 @@ export default function DashboardPage() {
       </nav>
 
         <h3>{email}</h3>
+
+        {/* TEMPORARY: fetchUsers experiment, remove once finished */}
+        <div className="flex flex-col gap-2 rounded border border-dashed border-gray-400 p-3">
+            <button
+                type="button"
+                onClick={() => dispatch(fetchUsers())}
+                disabled={loading}
+                className="self-start rounded border border-gray-300 px-3 py-1 disabled:opacity-50"
+            >
+                {loading ? "Fetching..." : "Fetch users"}
+            </button>
+            <button
+                type="button"
+                onClick={() => dispatch(fetchUsers({ simulateError: true }))}
+                disabled={loading}
+                className="self-start rounded border border-gray-300 px-3 py-1 text-red-600 disabled:opacity-50"
+            >
+                Fetch users (simulate error)
+            </button>
+            {loading && <p>Loading users...</p>}
+            {error && <p role="alert" className="text-red-600">{error}</p>}
+            <ul>
+                {users.map(user => <li key={user.id}>{user.name}</li>)}
+            </ul>
+        </div>
         { page }
     </section>
   );
