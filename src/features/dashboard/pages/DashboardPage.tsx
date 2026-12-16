@@ -68,7 +68,23 @@ export default function DashboardPage() {
             </button>
             <button
                 type="button"
-                onClick={() => dispatch(fetchUsers({ simulateError: true }))}
+                onClick={async () => {
+
+
+                    // Without unwrap: no throw, you get an action back
+                    const result = await dispatch(fetchUsers({ simulateError: true }));
+                    console.log(`result type : ${result.type}`);     // "dashboard/fetchUsers/rejected"
+                    console.log(`payload of result : ${result.payload}`);  // "Simulated network error"
+
+// With unwrap: now it throws, so you can use try/catch here too
+                    try {
+                        const users = await dispatch(fetchUsers({ simulateError: true })).unwrap();
+                    } catch (err) {
+                        console.log(`catch print is ${err}`);           // "Simulated network error"
+                    }
+
+
+                }}
                 disabled={loading}
                 className="self-start rounded border border-gray-300 px-3 py-1 text-red-600 disabled:opacity-50"
             >
