@@ -3,6 +3,7 @@ import type { User } from "../types/userType";
 import { getUsers } from "../services/userService";
 import {RootState} from "../../../app/store.ts";
 import {selectUser} from "./dashboardSlice.ts";
+import {delay} from "../../../shared/utilities/delay.ts";
 ;
 
 // Dispatching fetchUsers() produces three actions:
@@ -16,12 +17,13 @@ export const fetchUsers = createAsyncThunk<
 
 >(
     "dashboard/fetchUsers",
-    async (arg, { rejectWithValue, getState, requestId, dispatch }) => {
+    async (arg, { rejectWithValue, getState, requestId, dispatch, signal }) => {
         try {
 
             console.log(`request id is ${requestId}`);
             // artificial delay so the loading state is visible
-            await new Promise(resolve => setTimeout(resolve, 1500));
+            // signal aborts when the caller runs promise.abort(); the delay then rejects immediately
+            await delay(1500, signal);
 
             dispatch(selectUser(null))
 
@@ -39,6 +41,9 @@ export const fetchUsers = createAsyncThunk<
 
             return getUsers();
         } catch (error) {
+            // a cancellation is not a failure: rethrow so RTK records it as meta.aborted
+            if (signal.aborted) throw error;
+
             console.log('exception ')
             return rejectWithValue(
                 error instanceof Error ? error.message : "Failed to fetch users"
@@ -50,7 +55,7 @@ export const fetchUsers = createAsyncThunk<
         // actions are dispatched and no request starts
         condition: (_arg, { getState }) => {
             const alreadyLoading = getState().dashboard.loading;
-            // TEMPORARY: a cancelled thunk dispatches nothing, so log it to see it happen
+            // TEMPORARY: a canceled thunk dispatches nothing, so log it to see it happen
             if (alreadyLoading) console.log("fetchUsers skipped by condition(): already loading");
             return !alreadyLoading;
         },

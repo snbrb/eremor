@@ -57,6 +57,10 @@ export const dashboardSlice = createSlice({
             })
             .addCase(fetchUsers.rejected, (state, action) => {
                 state.loading = false;
+
+                // cancelled by the user (promise.abort()): not an error, so leave `error` alone
+                if (action.meta.aborted) return;
+
                 // payload comes from rejectWithValue; error.message covers unexpected throws
                 state.error = action.payload ?? action.error.message ?? "Failed to fetch users";
             });

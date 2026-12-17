@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { NavLink, Outlet, useNavigation, useNavigate} from "react-router";
 import { Typography } from "@material-tailwind/react";
 import { navLinkClass } from "../../../shared/utilities/navLinkClass.ts";
@@ -18,6 +19,22 @@ export default function DashboardPage() {
     const loading = useAppSelector(state => selectLoading(state.dashboard));
     const error = useAppSelector(state => selectError(state.dashboard));
     const users = useAppSelector(state => selectUsers(state.dashboard));
+
+    // keeps the in-flight fetchUsers promise so Cancel Request can call .abort() on it
+    const requestRef = useRef<{ abort: (reason?: string) => void } | null>(null);
+
+    const handleFetch = () => {
+        const request = dispatch(fetchUsers());
+        // if condition() skipped this dispatch, the existing request must stay in the ref
+        requestRef.current ??= request;
+        void request.then(() => {
+            if (requestRef.current === request) requestRef.current = null;
+        });
+    };
+
+    const handleCancel = () => {
+        requestRef.current?.abort("Cancelled by user");
+    };
 
     //check if any page is in loading state
     let page;
@@ -60,11 +77,19 @@ export default function DashboardPage() {
         <div className="flex flex-col gap-2 rounded border border-dashed border-gray-400 p-3">
             <button
                 type="button"
-                onClick={() => dispatch(fetchUsers())}
+                onClick={handleFetch}
                 // TEMPORARY: disabled={loading} removed to test condition(); restore afterward
                 className="self-start rounded border border-gray-300 px-3 py-1 disabled:opacity-50"
             >
                 {loading ? "Fetching..." : "Fetch users"}
+            </button>
+            <button
+                type="button"
+                onClick={handleCancel}
+                disabled={!loading}
+                className="self-start rounded border border-gray-300 px-3 py-1 disabled:opacity-50"
+            >
+                Cancel Request
             </button>
             <button
                 type="button"
