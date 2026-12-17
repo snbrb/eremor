@@ -44,5 +44,15 @@ export const fetchUsers = createAsyncThunk<
                 error instanceof Error ? error.message : "Failed to fetch users"
             );
         }
+    },
+    {
+        // runs before the thunk: returning false cancels it, so no pending/fulfilled/rejected
+        // actions are dispatched and no request starts
+        condition: (_arg, { getState }) => {
+            const alreadyLoading = getState().dashboard.loading;
+            // TEMPORARY: a cancelled thunk dispatches nothing, so log it to see it happen
+            if (alreadyLoading) console.log("fetchUsers skipped by condition(): already loading");
+            return !alreadyLoading;
+        },
     }
 );

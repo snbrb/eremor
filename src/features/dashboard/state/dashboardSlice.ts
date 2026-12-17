@@ -45,6 +45,7 @@ export const dashboardSlice = createSlice({
 
     // reducers for actions defined outside this slice (here: the fetchUsers thunk)
     extraReducers: (builder) => {
+        console.log('called actions')
         builder
             .addCase(fetchUsers.pending, (state) => {
                 state.loading = true;

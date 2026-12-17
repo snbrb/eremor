@@ -61,10 +61,18 @@ export default function DashboardPage() {
             <button
                 type="button"
                 onClick={() => dispatch(fetchUsers())}
-                disabled={loading}
+                // TEMPORARY: disabled={loading} removed to test condition(); restore afterward
                 className="self-start rounded border border-gray-300 px-3 py-1 disabled:opacity-50"
             >
                 {loading ? "Fetching..." : "Fetch users"}
+            </button>
+            <button
+                type="button"
+                // TEMPORARY: five dispatches in the same tick, no fast clicking needed
+                onClick={() => { for (let i = 0; i < 5; i++) dispatch(fetchUsers()); }}
+                className="self-start rounded border border-gray-300 px-3 py-1"
+            >
+                Fire 5 fetches at once
             </button>
             <button
                 type="button"
