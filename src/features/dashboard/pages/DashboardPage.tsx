@@ -101,6 +101,18 @@ export default function DashboardPage() {
             </button>
             <button
                 type="button"
+                // TEMPORARY: latest-request-wins demo. The OLDER request is slow (3s), the NEWER one fast (0.5s).
+                // Expected list: names tagged [fast]. If a [slow] tag ends up in the list, the older response overwrote the newer one.
+                onClick={() => {
+                    dispatch(fetchUsers({ demo: { delayMs: 3000, tag: "slow" } }));
+                    dispatch(fetchUsers({ demo: { delayMs: 500, tag: "fast" } }));
+                }}
+                className="self-start rounded border border-gray-300 px-3 py-1"
+            >
+                Demo: slow then fast
+            </button>
+            <button
+                type="button"
                 onClick={async () => {
 
 

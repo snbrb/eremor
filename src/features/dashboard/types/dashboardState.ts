@@ -6,4 +6,5 @@ export interface DashboardState {
     sidebarOpen: boolean;
     loading: boolean;
     error: string | null;
+    currentRequestId: string | null;   // requestId of the fetchUsers call whose result we still want
 }

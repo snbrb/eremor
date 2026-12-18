@@ -1,4 +1,4 @@
-import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import {createSlice, isAnyOf, type PayloadAction} from "@reduxjs/toolkit";
 import type { DashboardState } from "../types/dashboardState";
 import type { User } from "../types/userType";
 import { fetchUsers } from "./dashboardThunks";
@@ -9,6 +9,7 @@ const initialState: DashboardState = {
     sidebarOpen: true,
     loading: false,
     error: null,
+    currentRequestId: null,
 };
 
 // Immer (built into createSlice) turns these "mutations" into immutable updates.
@@ -45,25 +46,36 @@ export const dashboardSlice = createSlice({
 
     // reducers for actions defined outside this slice (here: the fetchUsers thunk)
     extraReducers: (builder) => {
-        console.log('called actions')
         builder
-            .addCase(fetchUsers.pending, (state) => {
+            .addCase(fetchUsers.pending, (state, action) => {
                 state.loading = true;
                 state.error = null;     // clear the previous failure on retry
+                state.currentRequestId = action.meta.requestId;   // the newest request is the one we want
             })
             .addCase(fetchUsers.fulfilled, (state, action) => {
+                // a newer request has started since this one: its result is stale, drop it
+                if (action.meta.requestId !== state.currentRequestId) return;
+
                 state.loading = false;
+                state.currentRequestId = null;
                 state.users = action.payload;
             })
             .addCase(fetchUsers.rejected, (state, action) => {
+                // same guard: a stale failure must not touch the newer request's state
+                if (action.meta.requestId !== state.currentRequestId) return;
+
                 state.loading = false;
+                state.currentRequestId = null;
 
                 // cancelled by the user (promise.abort()): not an error, so leave `error` alone
                 if (action.meta.aborted) return;
 
                 // payload comes from rejectWithValue; error.message covers unexpected throws
                 state.error = action.payload ?? action.error.message ?? "Failed to fetch users";
-            });
+            })
+        builder.addMatcher(isAnyOf(fetchUsers.pending), (state, action) => {
+            console.log(`matching addMatcher ${state.loading}`)
+        });
     },
 });
 
