@@ -2,6 +2,7 @@ import { configureStore } from "@reduxjs/toolkit";
 import authReducer from "../features/auth/state/authSlice";
 import dashboardReducer from "../features/dashboard/state/dashboardSlice";
 import loggerMiddleware from "./middleware/loggerMiddleware.ts";
+import { listenerMiddleware } from "./middleware/listenerMiddleware";
 
 export const store = configureStore({
     reducer: {
@@ -9,7 +10,7 @@ export const store = configureStore({
         dashboard: dashboardReducer,
     },
     middleware:
-        (getDefaultMiddleware) => getDefaultMiddleware().concat(loggerMiddleware)
+        (getDefaultMiddleware) => getDefaultMiddleware().prepend(listenerMiddleware.middleware).concat(loggerMiddleware)
 });
 
 
