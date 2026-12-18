@@ -1,15 +1,18 @@
-import { UserRegistrationForm } from './features/components/UserRegistrationForm'
-import './App.css'
+import { NavLink, Outlet } from "react-router";
+import { navLinkClass } from "./shared/utilities/navLinkClass.ts";
 
 function App() {
   return (
-    <div className={'flex flex-col gap-2 col-auto w-100 '}>
-      <section className="flex flex-col items-center justify-center gap-2">
-      <h1 className={"p-10"}>Welcome to React Testing</h1>
-        <div className={"flex w-400"}>
-      <UserRegistrationForm />
-        </div>
-      </section>
+    <div className="flex flex-col gap-4 p-4">
+      <nav className="flex gap-4">
+        <NavLink to="/" end className={navLinkClass}>Home</NavLink>
+        <NavLink to="/signin" className={navLinkClass}>Signin</NavLink>
+        <NavLink to="/signup" className={navLinkClass}>Signup</NavLink>
+        <NavLink to="/dashboard" className={navLinkClass}>Dashboard</NavLink>
+      </nav>
+      <main className="flex flex-col items-center justify-center gap-2">
+        <Outlet />
+      </main>
     </div>
   )
 }
