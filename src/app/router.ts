@@ -12,6 +12,8 @@ import usersShouldRevalidate from "../features/dashboard/loaders/usersShouldReva
 import RootErrorBoundary from "../shared/components/RootErrorBoundy.tsx";
 import  {createAuthGuard} from "../features/auth/guards/authGuard.ts";
 import {store} from "./store.ts";
+import PostPage from "../features/dashboard/pages/postPage.tsx";
+import PostDetailPage from "../features/dashboard/pages/PostDetailPage.tsx";
 
 
 const authGuard = createAuthGuard(store);
@@ -62,6 +64,8 @@ const routes: RouteObject[] = [
           },
           { path: "users/:userId", Component: UserDetailPage },
           { path: "settings", Component: SettingsPage },
+          {path: "posts", Component: PostPage},
+          {path: "posts/:postId", Component: PostDetailPage}
         ],
       },
     ],

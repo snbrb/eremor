@@ -62,6 +62,11 @@ export default function DashboardPage() {
         <NavLink to="/dashboard/profile" className={navLinkClass}>Profile</NavLink>
         <NavLink to="/dashboard/users" className={navLinkClass}>Users</NavLink>
         <NavLink to="/dashboard/settings" className={navLinkClass}>Settings</NavLink>
+        <NavLink to="/dashboard/posts" className={navLinkClass}>Posts</NavLink>
+        <span style={{'width': '300px'}}>
+
+        </span>
+
           <button
               type="button"
               onClick={handleLogout}
